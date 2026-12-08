@@ -1,0 +1,6 @@
+﻿round,judge_A,judge_B,judge_C,sig_a,sig_b,td_a,td_b,ctrl_a,ctrl_b,kd_a,kd_b,split,logit_top_pct,boost_top_pct,single_top_pct,logit_prob,event,date,fighter_a,fighter_b,card_A,card_B,card_C
+1,Dillashaw,Dillashaw,Cruz,21,19,1,0,7,12,0,0,1,3.5,13.6,11.3,42.9,UFC Fight Night 81: Dillashaw vs. Cruz,2016-01-17,Cruz,Dillashaw,3,-3,1
+2,Cruz,Cruz,Cruz,17,16,2,0,10,0,0,0,0,1.7,31.6,7.3,45.1,UFC Fight Night 81: Dillashaw vs. Cruz,2016-01-17,Cruz,Dillashaw,3,-3,1
+3,Cruz,Dillashaw,Cruz,19,19,1,0,13,3,0,0,1,1.4,24.9,2.1,45.9,UFC Fight Night 81: Dillashaw vs. Cruz,2016-01-17,Cruz,Dillashaw,3,-3,1
+4,Cruz,Dillashaw,Dillashaw,25,22,0,1,3,56,0,0,1,19.5,5.7,14.0,34.1,UFC Fight Night 81: Dillashaw vs. Cruz,2016-01-17,Cruz,Dillashaw,3,-3,1
+5,Cruz,Dillashaw,Dillashaw,30,33,0,0,0,0,0,0,1,12.4,9.9,10.8,37.2,UFC Fight Night 81: Dillashaw vs. Cruz,2016-01-17,Cruz,Dillashaw,3,-3,1

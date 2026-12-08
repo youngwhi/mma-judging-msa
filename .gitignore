@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
+20_원본보관/
+30_분석/출력/panel_judge_round.csv
+30_분석/외부데이터/
+*.rda
+.streamlit/secrets.toml
