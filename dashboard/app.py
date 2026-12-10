@@ -165,7 +165,7 @@ with tab1:
         color=alt.Color("모형:N", scale=alt.Scale(domain=list(COLORS), range=list(COLORS.values()))),
         strokeDash=alt.condition(alt.datum.모형 == "무작위", alt.value([4, 4]), alt.value([0])))
     rule = alt.Chart(pd.DataFrame({"x": [top]})).mark_rule(color="#d93025").encode(x="x:Q")
-    st.altair_chart((line + rule).properties(height=360), use_container_width=True)
+    st.altair_chart((line + rule).properties(height=360), width="stretch")
     show_ci = st.checkbox("95% 구간 계산 (이벤트 재표집 200회, 수 초 걸림)", value=False)
     ci = boot_ci(fname, target, top) if show_ci else None
     rows = [{"모형": "무작위", "포착률": f"{100*top:.1f}%", "무작위 대비": "1.00배", "단일 지표 대비 %p": "—",
@@ -182,7 +182,7 @@ with tab1:
             if col != "1 단일 지표":
                 r["단일 지표 대비 %p"] += f" ({100*l2:+.1f}~{100*h2:+.1f})"
         rows.append(r)
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
     st.caption(f"평가 라운드 n = {n:,}, 양성 {npos:,} ({100*npos/n:.1f}%), 상위 k = {k:,}. 추가 발견 수 = 포착률 × 양성 수 ÷ 분모 × 100 — 분모가 k 면 '선정 100라운드당', n 이면 '전체 100라운드당'. "
                "평가 자료의 예측을 모두 합쳐 한 번 계산한다. 95% 구간이 0 을 포함하면 '통계적으로 확정하지 못함'이며, 두 방법이 같다는 뜻이 아니다. "
                "보고서의 공식 수치는 사전에 고정한 상위 20% 와 B = 500 재표집으로 낸 `최종평가.md` 를 따른다.")
@@ -195,13 +195,13 @@ with tab2:
         cf = pd.read_csv(p, encoding="utf-8-sig")
         name = {"sig_close": "유효타 격차 비율 (클수록 일방적)", "sig_tot": "활동량 (유효타 합)", "ctrl_absd": "컨트롤 시간 격차", "round_no": "라운드 번호", "kd_any": "넉다운 발생"}
         cf["변수명"] = cf["변수"].map(name).fillna(cf["변수"])
-        pts = alt.Chart(cf).mark_point(filled=True, size=80, color="#257de0").encode(x=alt.X("계수:Q", title="표준화 계수 (로짓, 1 SD 당)"), y=alt.Y("변수명:N", sort=None, title=None))
+        pts = alt.Chart(cf).mark_point(filled=True, size=80, color="#257de0").encode(x=alt.X("계수:Q", title="표준화 계수 (로짓, 1 SD 당)"), y=alt.Y("변수명:N", sort=None, title=None, axis=alt.Axis(labelLimit=320)))
         bars = alt.Chart(cf).mark_rule(color="#257de0").encode(x="하한:Q", x2="상한:Q", y=alt.Y("변수명:N", sort=None))
         zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(strokeDash=[4, 4], color="#9aa0a6").encode(x="x:Q")
-        st.altair_chart((bars + pts + zero).properties(height=260), use_container_width=True)
+        st.altair_chart((bars + pts + zero).properties(height=260), width="stretch")
         show = cf[["변수명", "계수", "하한", "상한", "p", "1SD"]].copy(); show["승산비"] = np.exp(show["계수"])
         show = show.round(3); show["p"] = cf["p"].map(lambda v: "< 0.001" if v < 0.001 else f"{v:.3f}")
-        st.dataframe(show, hide_index=True, use_container_width=True)
+        st.dataframe(show, hide_index=True, width="stretch")
         st.caption("2014~2023 학습 구간, 변수 표준화, 95% 구간은 이벤트 군집 강건 표준오차. 계수는 조건부 연관이며 심판이 실제로 부여하는 채점 가중치나 인과 효과가 아니다. 음수 = 그 값이 클수록 갈림이 덜 일어남.")
 
 with tab3:
@@ -220,7 +220,7 @@ with tab3:
         l_, h_ = r3_bounds(S, float(r_)); rows += [{"ρ": r_, "끝": "하한", "R₃": l_}, {"ρ": r_, "끝": "상한", "R₃": h_}]
     band = pd.DataFrame(rows).pivot(index="ρ", columns="끝", values="R₃").reset_index()
     area = alt.Chart(band).mark_area(opacity=0.25, color="#257de0").encode(x=alt.X("ρ:Q"), y=alt.Y("하한:Q", axis=alt.Axis(format="%"), title="R₃ 식별 범위"), y2="상한:Q")
-    st.altair_chart(area.properties(height=260), use_container_width=True)
+    st.altair_chart(area.properties(height=260), width="stretch")
     st.markdown(
         "**가정.** A1 각 심판의 라운드 판정은 이진. A2 라운드마다 모든 심판에게 같은 판정확률 p(라운드의 모호함). "
         "A3 p 가 주어지면 패널 안 세 심판은 독립(ρ = 0). A4 새 패널은 같은 모집단에서, p 가 주어지면 기존 패널과 독립.\n\n"
@@ -245,7 +245,7 @@ with tab4:
         tbl["컨트롤(초)"] = e.ctrl_a.astype(str) + "-" + e.ctrl_b.astype(str)
         tbl["갈림"] = np.where(e.split == 1, "○", "")
         tbl["로지스틱 위험 순위 (상위 %)"] = e.logit_top_pct
-        st.dataframe(tbl, hide_index=True, use_container_width=True)
+        st.dataframe(tbl, hide_index=True, width="stretch")
         cards = {c[-1]: int(e[c].iloc[0]) for c in e.columns if c.startswith("card_")}
         st.markdown(" · ".join(f"심판 {j} 카드: {A_ if v > 0 else B_ if v < 0 else '무승부'} ({v:+d})" for j, v in cards.items()))
         st.caption("유효타·컨트롤은 앞이 " + A_ + ". 위험 순위는 이 경기를 학습에 넣지 않은 교차검증 예측. 심판은 A/B/C 로 가렸다.")

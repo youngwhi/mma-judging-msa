@@ -1,5 +1,7 @@
-streamlit==1.40.2
-pandas>=2.0
-numpy>=1.26
-scipy>=1.11
-altair>=5.0
+# Streamlit Community Cloud 배포용 (Python 3.14 에서 시험, 2026-12-08)
+# streamlit 1.40.2 + altair 5.5.0 은 Python 3.14 에서 altair import 오류가 나서 올렸다
+streamlit==1.68.0
+altair==6.4.0
+pandas==2.3.3
+numpy==2.5.5
+scipy==1.18.1
